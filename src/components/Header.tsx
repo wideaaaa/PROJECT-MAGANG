@@ -22,8 +22,8 @@ interface HeaderProps {
   onOpenSecurityCenter?: () => void;
   onOpenEditProfile?: () => void;
   sessionRemainingSeconds?: number;
-  currentRole: 'ADMIN_KESRA' | 'LURAH' | 'GURU_MANDIRI';
-  onRoleChange: (role: 'ADMIN_KESRA' | 'LURAH' | 'GURU_MANDIRI') => void;
+  currentRole: 'ADMIN' | 'LURAH' | 'GURU_MANDIRI';
+  onRoleChange: (role: 'ADMIN' | 'LURAH' | 'GURU_MANDIRI') => void;
   selectedPeriod: string;
   onPeriodChange: (period: string) => void;
   searchQuery: string;

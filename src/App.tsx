@@ -64,7 +64,7 @@ export default function App() {
   }, [currentUser, isSessionLocked, securityStatus.autoTimeoutMinutes]);
 
   const [activeTab, setActiveTab] = useState<TabKey>('DASHBOARD');
-  const [currentRole, setCurrentRole] = useState<'ADMIN_KESRA' | 'LURAH' | 'GURU_MANDIRI'>('ADMIN_KESRA');
+  const [currentRole, setCurrentRole] = useState<'Administrasi Perkantoran Pemberdaya Masyarakat Kelurahan Bandulan' | 'LURAH' | 'GURU_MANDIRI'>('Administrasi Perkantoran Pemberdaya Masyarakat Kelurahan Bandulan');
   const [selectedPeriod, setSelectedPeriod] = useState<string>('November 2026');
   const [activeTeacherId, setActiveTeacherId] = useState<string>(INITIAL_RECIPIENTS[0].id);
   
@@ -199,11 +199,11 @@ export default function App() {
       previousStatus: 'PERLU_REVISI',
       newStatus: 'MENUNGGU_VERIFIKASI',
       hash: `SHA256:reup${Date.now().toString(16)}`,
-      notes: `Perbaikan berkas diajukan untuk verifikasi oleh Seksi Kesra.`,
+      notes: `Perbaikan berkas diajukan untuk verifikasi oleh Admin.`,
     };
 
     setAuditLogs((prev) => [newLog, ...prev]);
-    showToast(`Dokumen "${docName}" berhasil dikirim ulang ke verifikator Kesra.`);
+    showToast(`Dokumen "${docName}" berhasil dikirim ulang ke verifikator Admin.`);
   };
 
   // Calculations for counters
@@ -241,8 +241,8 @@ export default function App() {
 
   // Status update
   const handleUpdateStatus = (recipientId: string, newStatus: DisbursementStatus, notes?: string) => {
-    const actorName = currentRole === 'LURAH' ? 'Drs. Supriyanto, M.AP' : 'Bambang Trianto, S.Sos';
-    const actorRole = currentRole === 'LURAH' ? 'Lurah Bandulan' : 'Kasi Kesra Kelurahan Bandulan';
+    const actorName = currentRole === 'LURAH' ? 'Arief Sushandi S.T' : 'Fitrio Bernardo';
+    const actorRole = currentRole === 'LURAH' ? 'Lurah Bandulan' : 'Administrasi Perkantoran Pemberdaya Masyarakat Kelurahan Bandulan';
     const timeNow = new Date().toLocaleDateString('id-ID', {
       year: 'numeric',
       month: 'short',
@@ -315,8 +315,8 @@ export default function App() {
 
   // Mass batch disbursement
   const handleExecuteBatchDisbursement = (selectedIds: string[], batchNumber: string) => {
-    const actorName = 'Drs. Supriyanto, M.AP & Bambang Trianto, S.Sos';
-    const actorRole = 'Lurah & Kasi Kesra Kelurahan Bandulan';
+    const actorName = 'Arief Sushandi S.T & Fitrio Bernardo';
+    const actorRole = 'Lurah & Administrasi Perkantoran Pemberdaya Masyarakat Kelurahan Bandulan';
     const timeNow = new Date().toLocaleDateString('id-ID', {
       year: 'numeric',
       month: 'short',
@@ -332,8 +332,8 @@ export default function App() {
             ...rec,
             status: 'TERSALURKAN',
             statusUpdateDate: new Date().toISOString().slice(0, 16).replace('T', ' '),
-            verifierName: 'Bambang Trianto, S.Sos',
-            verifierRole: 'Kasi Kesejahteraan Rakyat Kelurahan Bandulan',
+            verifierName: 'Fitrio Bernardo',
+            verifierRole: 'Administrasi Perkantoran Pemberdaya Masyarakat Kelurahan Bandulan',
             lastPayoutDate: timeNow,
             referenceNumber: batchNumber,
             notes: `Disalurkan melalui Berita Acara Batch ${batchNumber} via Bank Penyalur.`,
@@ -697,7 +697,7 @@ export default function App() {
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold text-slate-900">
-                Formulir Her-Registrasi 2027 (5 Peran Kelurahan)
+                Formulir Her-Registrasi 2027
               </h3>
               <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
                 Pengusulan dan pendaftaran ulang penerima honorarium Kelurahan Bandulan: <strong>Guru TPQ, Guru Sekolah Minggu, Penjaga Tempat Ibadah (Marbot), Perawat Jenazah, dan Penjaga Makam</strong> Tahun Anggaran 2027.

@@ -275,7 +275,7 @@ export function exportRecipientsToXLSX(
 
   const ws3Data = [
     ['PEMERINTAH KOTA MALANG - KELURAHAN BANDULAN'],
-    ['SEBARAN PENERIMA HONORARIUM PER WILAYAH RW (9 RW BANDULAN)'],
+    ['SEBARAN PENERIMA MANFAAT PER WILAYAH RW (9 RW BANDULAN)'],
     [`Periode: ${period}`],
     [],
     rwHeaders,

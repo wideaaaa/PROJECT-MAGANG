@@ -114,11 +114,11 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
     e.preventDefault();
     setAdminError('');
 
-    if (adminRole === 'ADMIN_KESRA') {
+    if (adminRole === 'ADMIN') {
       const authUser: AuthUser = {
         id: 'ADMIN-01',
-        name: 'Bambang Trianto, S.Sos',
-        role: 'ADMIN_KESRA',
+        name: 'Fitrio Bernardo',
+        role: 'ADMIN',
         roleTitle: 'Kasi Kesejahteraan Rakyat Kelurahan Bandulan',
         avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
         nipOrNik: '197805142005011004',
@@ -127,7 +127,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
     } else {
       const authUser: AuthUser = {
         id: 'LURAH-01',
-        name: 'Drs. Supriyanto, M.AP',
+        name: 'Arief Sushandi S.T',
         role: 'LURAH',
         roleTitle: 'Lurah Bandulan Kota Malang',
         avatarUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80',
@@ -194,7 +194,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                 }`}
               >
                 <User className="w-4 h-4" />
-                <span>Penerima Honor (5 Peran)</span>
+                <span>Penerima Manfaat (5 Peran)</span>
               </button>
 
               <button
@@ -212,13 +212,13 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
             </div>
           </div>
 
-          {/* Body Portal 1: PENERIMA HONOR (5 PERAN) */}
+          {/* Body Portal 1: PENERIMA MANFAAT (5 PERAN) */}
           {activePortal === 'TEACHER' && (
             <div className="p-6 sm:p-8 space-y-6">
               <div className="space-y-1">
                 <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                   <CreditCard className="w-4 h-4 text-[#0f766e]" />
-                  Masuk ke Portal Penerima Honorarium
+                  Masuk ke Portal Penerima Manfaat
                 </h3>
                 <p className="text-xs text-slate-500">
                   Untuk 5 peran: Guru TPQ, Guru Sekolah Minggu, Penjaga Tempat Ibadah (Marbot), Perawat Jenazah, & Penjaga Makam.
@@ -334,7 +334,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                   Akses Konsol Verifikasi & Penyaluran Kelurahan
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Khusus Kasi Kesejahteraan Rakyat (Kesra) dan Lurah Bandulan Kota Malang.
+                  Khusus Admin dan Lurah Bandulan Kota Malang.
                 </p>
               </div>
 
@@ -355,15 +355,15 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     onChange={(e) => {
                       const r = e.target.value as any;
                       setAdminRole(r);
-                      setAdminUsername(r === 'ADMIN_KESRA' ? 'kesra.bandulan' : 'lurah.bandulan');
+                      setAdminUsername(r === 'ADMIN' ? 'kesra.bandulan' : 'lurah.bandulan');
                     }}
                     className="w-full h-11 px-3 text-xs font-semibold bg-slate-50 border border-slate-300 rounded-[10px] text-slate-900 focus:outline-none focus:border-[#0f766e]"
                   >
-                    <option value="ADMIN_KESRA">
-                      Bambang Trianto, S.Sos - Kasi Kesra (Verifikator Dokumen)
+                    <option value="ADMIN">
+                      Fitrio Bernardo - Admin (Verifikator Dokumen)
                     </option>
                     <option value="LURAH">
-                      Drs. Supriyanto, M.AP - Lurah Bandulan (Otorisator SPJ / SP2D)
+                      Arief Sushandi S.T - Lurah Bandulan (Otorisator SPJ / SP2D)
                     </option>
                   </select>
                 </div>
@@ -413,16 +413,16 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     onClick={() => {
                       onLogin({
                         id: 'ADMIN-01',
-                        name: 'Bambang Trianto, S.Sos',
-                        role: 'ADMIN_KESRA',
-                        roleTitle: 'Kasi Kesra Kelurahan Bandulan',
+                        name: 'Fitrio Bernardo',
+                        role: 'ADMIN',
+                        roleTitle: 'Administrasi Perkantoran & Verifikasi Dokumen',
                         avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80',
                         nipOrNik: '197805142005011004',
                       });
                     }}
                     className="p-2.5 rounded-xl border border-teal-200 bg-teal-50/50 hover:bg-teal-100 text-left transition-colors cursor-pointer"
                   >
-                    <p className="text-xs font-bold text-teal-900">Masuk: Kasi Kesra</p>
+                    <p className="text-xs font-bold text-teal-900">Masuk: Admin</p>
                     <p className="text-[10px] text-teal-700">Verifikasi Dokumen</p>
                   </button>
 
@@ -431,7 +431,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     onClick={() => {
                       onLogin({
                         id: 'LURAH-01',
-                        name: 'Drs. Supriyanto, M.AP',
+                        name: 'Arief Sushandi S.T',
                         role: 'LURAH',
                         roleTitle: 'Lurah Bandulan Kota Malang',
                         avatarUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80',
